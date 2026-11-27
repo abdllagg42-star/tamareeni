@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تماريني</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#ff5a36">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--card:#17171b;--card2:#202026;--line:#2c2c34;--tx:#f2f2f4;--mut:#8d8d99;--ac:#ff5a36;--ac2:#ff8a4c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#26262e 0,transparent 60%),var(--bg);color:var(--tx);font-family:'Tajawal',system-ui,sans-serif;min-height:100vh}
+.app{max-width:560px;margin:auto;padding:18px 16px 90px}
+h1{font-size:24px;margin:6px 0 2px;font-weight:800}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+.tabs{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:center;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#0b0b0d 40%);z-index:5}
+.tabs button{flex:1;max-width:260px;padding:13px;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:14px;font:700 15px Tajawal;cursor:pointer;transition:.3s}
+.tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 8px 24px #ff5a3640}
+.view{display:none}.view.on{display:block;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes item{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.day{flex:0 0 auto;min-width:64px;padding:10px 8px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--mut);cursor:pointer;transition:.3s;font:600 13px Tajawal}
+.day b{display:block;font-size:15px;color:var(--tx);margin-bottom:3px}
+.day small{display:block;font-size:11px}
+.day.on{background:var(--card2);border-color:var(--ac);transform:translateY(-3px)}
+.day.on b{color:var(--ac2)}
+.day.today::after{content:"اليوم";display:block;font-size:10px;color:var(--ac);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px}
+.title{font-size:19px;font-weight:800}
+.ex{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;animation:item .45s both;transition:.3s}
+.ex.done{opacity:.5}.ex.done .nm{text-decoration:line-through}
+.ex .nm{font-weight:700;font-size:16px}.ex .meta{color:var(--mut);font-size:13px;margin-top:2px}
+.grow{flex:1}
+.chk{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:none;cursor:pointer;color:#fff;font-size:15px;transition:.3s;flex:none}
+.chk.on{background:var(--ac);border-color:var(--ac);transform:scale(1.1)}
+.ib{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:7px 10px;cursor:pointer;font:600 13px Tajawal;transition:.2s}
+.ib:hover{border-color:var(--ac)}.ib.del{color:#ff7a7a}
+input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px;font:500 15px Tajawal;outline:none;transition:.2s}
+input:focus{border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:800 15px Tajawal;cursor:pointer;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:var(--card2);color:var(--tx);border:1px solid var(--line);margin-top:8px}
+.bar{height:8px;background:var(--card2);border-radius:8px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;z-index:2;cursor:pointer}
+.sw span{position:absolute;inset:0;background:var(--card2);border:1px solid var(--line);border-radius:20px;transition:.3s}
+.sw span::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#888;transition:.3s}
+.sw input:checked+span{background:var(--ac);border-color:var(--ac)}
+.sw input:checked+span::after{inset-inline-start:23px;background:#fff}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline:14px;max-width:520px;margin:auto;background:linear-gradient(135deg,#2a2a31,#17171b);border:1px solid var(--ac);border-radius:16px;padding:14px;z-index:9;transform:translateY(-140%);transition:transform .5s cubic-bezier(.2,.8,.2,1);font-weight:700}
+#toast.show{transform:none}
+.note{color:var(--mut);font-size:12.5px;margin-top:8px;line-height:1.7}
+select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px;font:500 15px Tajawal;outline:none}
+input[type=range]{padding:0;height:28px;accent-color:var(--ac);background:none;border:0;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="app">
+  <h1>💪 تماريني</h1>
+  <div class="sub" id="date"></div>
+
+  <section class="view on" id="v-today">
+    <div class="card">
+      <div class="row"><div class="grow"><div class="sub" style="margin:0">تمرين اليوم</div><div class="title" id="tTitle"></div></div><div id="tPct" style="font-weight:800;color:var(--ac2);font-size:20px"></div></div>
+      <div class="bar"><i id="tBar"></i></div>
+    </div>
+    <div id="tList"></div>
+  </section>
+
+  <section class="view" id="v-plan">
+    <div class="days" id="days"></div>
+    <div class="card">
+      <input id="dTitle" placeholder="عنوان اليوم (مثال: صدر وترايسبس)">
+      <div class="note">اتركه فارغًا ليوم الراحة.</div>
+    </div>
+    <div id="pList"></div>
+    <div class="card">
+      <div class="title" style="font-size:16px;margin-bottom:8px" id="formT">إضافة تمرين</div>
+      <input id="eN" placeholder="اسم التمرين">
+      <div class="grid"><input id="eS" type="number" inputmode="numeric" placeholder="المجموعات"><input id="eR" type="number" inputmode="numeric" placeholder="التكرارات"></div>
+      <button class="btn" id="save">إضافة</button>
+      <button class="btn g" id="cancel" style="display:none">إلغاء التعديل</button>
+    </div>
+    <div class="card">
+      <div class="row"><div class="grow"><div class="title" style="font-size:16px">🔔 التذكير اليومي</div><div class="note" style="margin:2px 0 0">يذكّرك في الأيام التي فيها تمارين</div></div>
+      <label class="sw"><input type="checkbox" id="rOn"><span></span></label></div>
+      <div style="margin-top:10px"><input type="time" id="rTime"></div>
+      <div class="note" style="margin-top:14px">🔊 صوت التنبيه</div>
+      <div class="row" style="margin-top:6px"><select id="sSel"></select><button class="ib" id="sTest">تجربة</button></div>
+      <input type="range" id="sVol" min="0.1" max="1" step="0.05">
+      <div class="row" style="margin-top:12px"><div class="grow note" style="margin:0">أصوات الانتقال بين الأيام والتبويبات</div><label class="sw"><input type="checkbox" id="sOn"><span></span></label></div>
+      <div class="note">التذكير يعمل طالما الصفحة مفتوحة في المتصفح. اسمح بالإشعارات عند الطلب ليصلك تنبيه حتى لو كنت في تطبيق آخر.</div>
+    </div>
+  </section>
+</div>
+
+<div class="tabs"><button id="b-today" class="on">اليوم</button><button id="b-plan">الجدول</button></div>
+
+<script>
+const NAMES=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const ORDER=[6,0,1,2,3,4,5];
+const $=id=>document.getElementById(id);
+let S;
+try{S=JSON.parse(localStorage.getItem('gym')||'null')}catch(e){S=null}
+if(!S)S={days:{},remind:{on:false,time:'18:00'},done:{},fired:''};
+const save=()=>{try{localStorage.setItem('gym',JSON.stringify(S))}catch(e){}};
+const day=d=>S.days[d]||(S.days[d]={title:'',ex:[]});
+const todayI=()=>new Date().getDay();
+const key=()=>{const n=new Date();return n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate()};
+let sel=todayI(),editId=null;
+
+$('date').textContent=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+
+function show(v){sfx('swish');
+  ['today','plan'].forEach(x=>{$('v-'+x).classList.toggle('on',x===v);$('b-'+x).classList.toggle('on',x===v)});
+  render();
+}
+$('b-today').onclick=()=>show('today');
+$('b-plan').onclick=()=>show('plan');
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function meta(e){return [e.s?e.s+' مجموعات':'',e.r?e.r+' تكرار':''].filter(Boolean).join(' × ')}
+
+function renderToday(){
+  const d=day(todayI()),done=S.done[key()]||[];
+  $('tTitle').textContent=d.ex.length?(d.title||'يوم تمرين'):'يوم راحة 😴';
+  const n=d.ex.filter(e=>done.includes(e.id)).length,p=d.ex.length?Math.round(n/d.ex.length*100):0;
+  $('tPct').textContent=d.ex.length?p+'%':'';
+  setTimeout(()=>$('tBar').style.width=p+'%',50);
+  $('tList').innerHTML=d.ex.length?d.ex.map((e,i)=>`<div class="ex ${done.includes(e.id)?'done':''}" style="animation-delay:${i*70}ms"><button class="chk ${done.includes(e.id)?'on':''}" data-id="${e.id}">${done.includes(e.id)?'✓':''}</button><div class="grow"><div class="nm">${esc(e.n)}</div><div class="meta">${meta(e)}</div></div></div>`).join(''):'<div class="empty">لا توجد تمارين اليوم. استمتع بالراحة، أو أضف تمارين من تبويب «الجدول».</div>';
+  $('tList').querySelectorAll('.chk').forEach(b=>b.onclick=()=>{
+    const k=key(),a=S.done[k]||(S.done[k]=[]),id=b.dataset.id,i=a.indexOf(id);
+    i<0?a.push(id):a.splice(i,1);save();renderToday();
+  });
+}
+
+function renderPlan(){
+  $('days').innerHTML=ORDER.map(d=>{const c=day(d).ex.length;return `<div class="day ${d===sel?'on':''} ${d===todayI()?'today':''}" data-d="${d}"><b>${NAMES[d]}</b><small>${c?c+' تمارين':'راحة'}</small></div>`}).join('');
+  $('days').querySelectorAll('.day').forEach(el=>el.onclick=()=>{sfx('tick');sel=+el.dataset.d;resetForm();renderPlan()});
+  const d=day(sel);
+  $('dTitle').value=d.title;
+  $('pList').innerHTML=d.ex.length?d.ex.map((e,i)=>`<div class="ex" style="animation-delay:${i*60}ms"><div class="grow"><div class="nm">${esc(e.n)}</div><div class="meta">${meta(e)}</div></div><button class="ib" data-ed="${e.id}">تعديل</button><button class="ib del" data-del="${e.id}">حذف</button></div>`).join(''):'<div class="empty">لا توجد تمارين في هذا اليوم بعد.</div>';
+  $('pList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{d.ex=d.ex.filter(e=>e.id!==b.dataset.del);save();renderPlan()});
+  $('pList').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{
+    const e=d.ex.find(x=>x.id===b.dataset.ed);editId=e.id;
+    $('eN').value=e.n;$('eS').value=e.s||'';$('eR').value=e.r||'';
+    $('save').textContent='حفظ التعديل';$('formT').textContent='تعديل تمرين';$('cancel').style.display='block';$('eN').focus();
+  });
+}
+function resetForm(){editId=null;$('eN').value=$('eS').value=$('eR').value='';$('save').textContent='إضافة';$('formT').textContent='إضافة تمرين';$('cancel').style.display='none'}
+$('cancel').onclick=resetForm;
+$('dTitle').oninput=e=>{day(sel).title=e.target.value;save()};
+$('save').onclick=()=>{
+  const n=$('eN').value.trim();if(!n){$('eN').focus();return}
+  const d=day(sel),o={n,s:$('eS').value,r:$('eR').value};
+  if(editId){Object.assign(d.ex.find(e=>e.id===editId),o)}else{d.ex.push({id:'e'+Date.now(),...o})}
+  save();resetForm();renderPlan();
+};
+function render(){renderToday();renderPlan()}
+
+/* Sounds (Web Audio) */
+S.snd=Object.assign({alert:'bell',vol:.7,on:true},S.snd||{});
+let ctx;
+function ac(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){}return ctx}
+document.addEventListener('pointerdown',ac);
+function tone(type,f,t,d,g,f2){
+  const c=ac();if(!c)return;const o=c.createOscillator(),v=c.createGain(),n=c.currentTime+t;
+  o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);
+  const G=g*S.snd.vol;v.gain.setValueAtTime(.0001,n);v.gain.linearRampToValueAtTime(G,n+.012);v.gain.exponentialRampToValueAtTime(.0001,n+d);
+  o.connect(v);v.connect(c.destination);o.start(n);o.stop(n+d+.05);
+}
+const ALERTS={
+ bell:{n:'جرس',p:[['sine',880,0,1.4,.5],['sine',1760,0,.8,.25],['sine',880,.7,1.4,.5],['sine',1760,.7,.8,.25],['sine',880,1.4,1.6,.5]]},
+ beep:{n:'بيب',p:[['square',1000,0,.15,.2],['square',1000,.25,.15,.2],['square',1000,.5,.15,.2],['square',1000,.75,.3,.2]]},
+ chime:{n:'نغمة صاعدة',p:[['triangle',523,0,.7,.4],['triangle',659,.18,.7,.4],['triangle',784,.36,.7,.4],['triangle',1047,.54,1.1,.45]]},
+ siren:{n:'صفارة إنذار',p:[['sawtooth',600,0,.3,.2,900],['sawtooth',900,.3,.3,.2,600],['sawtooth',600,.6,.3,.2,900],['sawtooth',900,.9,.3,.2,600]]},
+ pulse:{n:'نبض رقمي',p:[['sine',440,0,.12,.5],['sine',660,.15,.12,.5],['sine',880,.3,.12,.5],['sine',440,.6,.12,.5],['sine',660,.75,.12,.5],['sine',880,.9,.25,.5]]}
+};
+function playAlarm(k){(ALERTS[k||S.snd.alert]||ALERTS.bell).p.forEach(a=>tone(...a))}
+function sfx(k){if(!S.snd.on)return;if(k==='swish')tone('sine',280,0,.2,.25,720);else tone('triangle',700,0,.09,.22,960)}
+$('sSel').innerHTML=Object.entries(ALERTS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+$('sSel').value=S.snd.alert;$('sVol').value=S.snd.vol;$('sOn').checked=S.snd.on;
+$('sSel').onchange=e=>{S.snd.alert=e.target.value;save();playAlarm()};
+$('sTest').onclick=()=>playAlarm();
+$('sVol').onchange=e=>{S.snd.vol=+e.target.value;save();playAlarm()};
+$('sOn').onchange=e=>{S.snd.on=e.target.checked;save();sfx('tick')};
+
+/* Reminders */
+$('rOn').checked=S.remind.on;$('rTime').value=S.remind.time;
+$('rOn').onchange=async e=>{
+  S.remind.on=e.target.checked;save();
+  if(S.remind.on&&'Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(x){}}
+};
+$('rTime').onchange=e=>{S.remind.time=e.target.value;S.fired='';save()};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),7000)}
+function check(){
+  if(!S.remind.on)return;
+  const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),k=key();
+  const d=day(todayI());
+  if(hm===S.remind.time&&S.fired!==k&&d.ex.length){
+    S.fired=k;save();
+    const msg=`حان وقت التمرين! اليوم: ${d.title||'تمرين'} (${d.ex.length} تمارين)`;
+    toast('🔔 '+msg);playAlarm();
+    try{if('Notification' in window&&Notification.permission==='granted')new Notification('تماريني',{body:msg})}catch(e){}
+    try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+  }
+}
+setInterval(check,20000);check();
+/* on open: gentle reminder if today has workouts */
+if(S.remind.on&&day(todayI()).ex.length)setTimeout(()=>toast('💪 عندك اليوم '+day(todayI()).ex.length+' تمارين: '+(day(todayI()).title||'')),600);
+render();
+
+// Enable offline caching when hosted over HTTPS
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker:', err));
+  });
+}
+</script>
+</body>
+</html>
