@@ -2,6 +2,8 @@
   "id": "./",
   "name": "تماريني",
   "short_name": "تماريني",
+Tamareeni - Workout Planner
+My personal workout application.
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
