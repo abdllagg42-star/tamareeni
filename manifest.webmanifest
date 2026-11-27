@@ -1,9 +1,9 @@
+
 {
   "id": "./",
   "name": "تماريني",
   "short_name": "تماريني",
-Tamareeni - Workout Planner
-My personal workout application.
+  "description": "تطبيق تماريني لتنظيم التمارين الرياضية ومتابعة المجموعات والتكرارات وجدول التدريب اليومي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
